@@ -1,0 +1,247 @@
+/* Dropdown Button Styles */
+.register-form select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e1e4e8;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+}
+
+.register-form select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.register-form select:hover {
+  border-color: #c1c9d2;
+}
+
+.register-form select:disabled {
+  background-color: #f8f9fa;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Dropdown options styling */
+.register-form option {
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+.register-form option:first-child {
+  color: #6c757d;
+}
+
+.register-form option:checked {
+  background-color: #667eea;
+  color: white;
+}
+
+/* Focus state for accessibility */
+.register-form select:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Custom dropdown arrow animation */
+.register-form select {
+  position: relative;
+}
+
+/* Hover effect for the entire dropdown */
+.register-form select:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Active state */
+.register-form select:active {
+  transform: translateY(0);
+}
+
+/* Responsive dropdown */
+@media (max-width: 768px) {
+  .register-form select {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 1rem;
+    background-position: right 16px center;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .register-form select {
+    background-color: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23e2e8f0' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  }
+  
+  .register-form select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  }
+}
+
+/* Animation for dropdown interaction */
+@keyframes dropdownFocus {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.register-form select:focus {
+  animation: dropdownFocus 0.2s ease-in-out;
+}
+
+/* Custom scrollbar for dropdown (where supported) */
+.register-form select::-webkit-scrollbar {
+  width: 8px;
+}
+
+.register-form select::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.register-form select::-webkit-scrollbar-thumb {
+  background: #c1c9d2;
+  border-radius: 4px;
+}
+
+.register-form select::-webkit-scrollbar-thumb:hover {
+  background: #a8b1bb;
+}
+/* Skills Section Styles */
+.skills-section {
+  margin: 20px 0;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.skills-description {
+  color: #6c757d;
+  font-size: 14px;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 10px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+}
+
+.skill-checkbox {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.skill-checkbox:hover {
+  background: #f8f9fa;
+  border-color: #007bff;
+}
+
+.skill-checkbox input[type="checkbox"] {
+  margin-right: 10px;
+  transform: scale(1.1);
+}
+
+.skill-checkbox label {
+  cursor: pointer;
+  font-size: 14px;
+  color: #495057;
+  margin: 0;
+  flex: 1;
+}
+
+.skill-checkbox input[type="checkbox"]:checked + label {
+  color: #007bff;
+  font-weight: 500;
+}
+
+.skill-checkbox input[type="checkbox"]:checked ~ .skill-checkbox {
+  background: #e7f3ff;
+  border-color: #007bff;
+}
+
+/* Form enhancements */
+.register-form select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  background: white;
+  margin-bottom: 20px;
+}
+
+.register-form select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    max-height: 400px;
+  }
+  
+  .skills-section {
+    padding: 15px;
+    margin: 15px 0;
+  }
+}
+
+/* Scrollbar styling for skills grid */
+.skills-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.skills-grid::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.skills-grid::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.skills-grid::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

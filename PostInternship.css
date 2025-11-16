@@ -1,0 +1,197 @@
+/* ========== GENERAL PAGE STYLE ========== */
+.post-page {
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f6f7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #222;
+}
+
+/* ========== NAVBAR ========== */
+.post-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.logo span {
+  color: #e63946;
+}
+
+.back-btn {
+  background: #e63946;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.3rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #c82333;
+  transform: scale(1.05);
+}
+
+/* ========== HEADER SECTION ========== */
+.post-header {
+  background-color: #264a6a;
+  color: white;
+  padding: 2.5rem;
+  text-align: left;
+  border-bottom: 4px solid #e63946;
+}
+
+.post-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.post-header p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* ========== FORM CONTAINER ========== */
+.post-form {
+  background: #ffffff;
+  max-width: 1000px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  transition: 0.3s ease;
+}
+
+/* ========== FORM GROUP (HORIZONTAL LAYOUT) ========== */
+.form-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.form-group label {
+  width: 220px;
+  font-weight: 600;
+  color: #333;
+  text-align: right;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  flex: 1;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: 1rem;
+  min-height: 50px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #264a6a;
+  outline: none;
+  box-shadow: 0 0 4px rgba(38, 74, 106, 0.3);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ========== BUTTON SECTION ========== */
+.submit-btn {
+  background: #e63946;
+  color: white;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  align-self: flex-end;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.submit-btn:hover {
+  background: #c82333;
+  transform: scale(1.05);
+}
+
+/* ========== FOOTER ========== */
+.post-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+/* ========== RESPONSIVENESS ========== */
+@media (max-width: 992px) {
+  .post-form {
+    width: 90%;
+    padding: 2rem;
+  }
+
+  .form-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-group label {
+    width: 100%;
+    text-align: left;
+  }
+
+  .submit-btn {
+    align-self: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .post-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .post-navbar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+
+  .back-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

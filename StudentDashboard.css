@@ -1,0 +1,2833 @@
+/* ==============================
+   StudentDashboard.css
+   Updated layout with search filters at top
+   ============================== */
+
+:root {
+  --primary-color: #d93025;
+  --primary-dark: #c62b22;
+  --primary-light: #ffecec;
+  --secondary-color: #1e3a5f;
+  --secondary-light: #2d4d7a;
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+  --text-dark: #333;
+  --text-light: #666;
+  --text-lighter: #888;
+  --bg-light: #f7f8fa;
+  --bg-white: #ffffff;
+  --border-light: #e1e4e8;
+  --border-lighter: #f0f0f0;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.15);
+  --border-radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+/* ========== NAVBAR ========== */
+.student-dashboard-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.student-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-white);
+  box-shadow: var(--shadow);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.student-logo {
+  display: flex;
+  align-items: center;
+}
+
+.student-logo img {
+  height: 35px;
+  width: auto;
+}
+
+.student-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.student-user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.student-user-greeting {
+  font-weight: 500;
+  color: var(--text-dark);
+  font-size: 1rem;
+}
+
+.student-logout-btn {
+  background: var(--danger-color);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.student-logout-btn:hover {
+  background: #c82333;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.student-profile-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  border: 2px solid var(--border-light);
+  background: var(--bg-white);
+  color: var(--text-dark);
+}
+
+.student-profile-btn:hover {
+  background: var(--bg-light);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+/* ========== HEADER ========== */
+.student-hero {
+  background: linear-gradient(135deg, var(--secondary-color), var(--secondary-light));
+  color: white;
+  padding: 2.5rem 2rem;
+  text-align: left;
+}
+
+.student-hero-content h2 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.student-hero-content p {
+  margin-top: 0.5rem;
+  color: #dbe2ef;
+  font-size: 1.1rem;
+}
+
+/* ========== TAB NAVIGATION ========== */
+.student-dashboard-tabs {
+  display: flex;
+  background: var(--bg-white);
+  border-bottom: 2px solid var(--border-lighter);
+  padding: 0 2rem;
+  gap: 0;
+  position: relative;
+}
+
+.student-tab-button {
+  background: none;
+  border: none;
+  padding: 1.2rem 2rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-light);
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1rem;
+}
+
+.student-tab-button:hover {
+  color: var(--primary-color);
+  background: var(--primary-light);
+}
+
+.student-tab-button.student-active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+  background: var(--primary-light);
+}
+
+.student-refresh-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary-color);
+  font-size: 1rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  margin-left: auto;
+  margin-right: 1rem;
+}
+
+.student-refresh-btn:hover:not(:disabled) {
+  background: var(--primary-light);
+  transform: rotate(45deg);
+}
+
+.student-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.student-unread-badge {
+  background: #e53e3e;
+  color: white;
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+/* ========== SEARCH & FILTERS - UPDATED POSITION ========== */
+.student-search-filter {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: var(--bg-white);
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border-light);
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.student-search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  flex: 0 1 350px;
+  min-width: 300px;
+  transition: all 0.3s ease;
+  background: var(--bg-white);
+}
+
+.student-search-box:focus-within {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(217, 48, 37, 0.1);
+}
+
+.student-search-box input {
+  border: none;
+  padding: 0.8rem 1.2rem;
+  flex: 1;
+  outline: none;
+  font-size: 0.95rem;
+  background: transparent;
+}
+
+.student-search-btn {
+  background: var(--bg-light);
+  border: none;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dark);
+  border-left: 1px solid var(--border-light);
+}
+
+.student-search-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.student-filter-select {
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius);
+  padding: 0.8rem 1.2rem;
+  background-color: var(--bg-white);
+  cursor: pointer;
+  flex: 0 1 250px;
+  min-width: 200px;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23666'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 2.5rem;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.student-filter-select:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+.student-filter-select:hover {
+  border-color: var(--primary-color);
+}
+
+.student-clear-filters-btn {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.student-clear-filters-btn:hover {
+  background: #5a6268;
+  transform: translateY(-1px);
+}
+
+/* ========== MAIN BODY LAYOUT ========== */
+.student-dashboard-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  min-height: 70vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ========== BROWSE INTERNSHIPS LAYOUT ========== */
+.student-dashboard-content {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  height: calc(100vh - 300px);
+  padding: 2rem;
+}
+
+/* Sidebar - Available Internships on LEFT */
+.student-sidebar {
+  width: 400px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+}
+
+.student-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 2px solid var(--border-lighter);
+  background: var(--bg-white);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.student-sidebar-header h2 {
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  margin: 0;
+  font-weight: 600;
+}
+
+.student-sidebar-count {
+  background: var(--primary-color);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Internship List */
+.student-internship-list {
+  padding: 1rem;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.student-logo-card {
+  background: var(--bg-white);
+  border: 2px solid var(--border-lighter);
+  border-radius: 10px;
+  padding: 1.2rem;
+  display: flex;
+  gap: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  min-height: 120px;
+}
+
+.student-logo-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+.student-logo-card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.student-logo-card:hover::before {
+  background: var(--primary-color);
+}
+
+.student-logo-card.student-active {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+  box-shadow: var(--shadow);
+}
+
+.student-logo-card.student-active::before {
+  background: var(--primary-color);
+}
+
+.student-company-logo-large {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.student-logo-placeholder {
+  font-size: 1.3rem;
+  color: var(--primary-color);
+  background: var(--bg-light);
+  padding: 0.8rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.student-logo-card-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.student-logo-card-title h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.3rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.student-company-name-small {
+  margin: 0.2rem 0;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.student-internship-meta-small {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-lighter);
+}
+
+.student-internship-meta-small span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.2rem;
+}
+
+.student-internship-meta-small svg {
+  width: 12px;
+  color: var(--primary-color);
+}
+
+/* ========== DETAIL PANEL ========== */
+.student-intern-detail {
+   flex: 1;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  overflow-y: auto;
+  height: 75vh; /* Increased height */
+  min-height: 600px; /* Increased minimum height */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Wrapper for the left side column (optional but recommended) */
+.internship-detail-wrapper {
+  height: 100vh;        /* full page height */
+  display: flex;
+}
+
+/* The actual detail card */
+.student-detail-card {
+  height: 100vh;        /* fill entire page vertically */
+  overflow-y: auto;     /* entire card scrolls */
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* All sections scroll normally, no sticky behaviour */
+.student-detail-header {
+  margin-bottom: 1.5rem;
+}
+
+.student-detail-header h3 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.student-detail-header .student-company-name {
+  color: var(--text-light);
+  margin: 0.5rem 0 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.student-detail-sections {
+  margin-bottom: 1.5rem;
+}
+
+.student-detail-actions {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-lighter);
+}
+
+.student-internship-meta {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.student-internship-meta svg {
+  margin-right: 0.5rem;
+  width: 14px;
+  color: var(--primary-color);
+}
+
+.student-apply-btn-top {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(217, 48, 37, 0.3);
+  white-space: nowrap;
+}
+
+.student-apply-btn-top:hover {
+  background: linear-gradient(135deg, var(--primary-dark), #b3251d);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(217, 48, 37, 0.4);
+}
+
+/* Detail Sections */
+.student-detail-sections {
+  margin-bottom: 2rem;
+  flex: 1;
+}
+
+.student-detail-section {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-lighter);
+}
+
+.student-detail-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.student-detail-section h4 {
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--text-dark);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.student-detail-section h4 svg {
+  color: var(--primary-color);
+  width: 20px;
+}
+
+.student-section-content {
+  background: var(--bg-light);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--primary-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.student-section-content p {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.student-no-data {
+  color: var(--text-light) !important;
+  font-style: italic;
+}
+
+/* List Styles */
+.student-detail-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.student-detail-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  padding: 0.5rem 0;
+}
+
+.student-detail-list-item:last-child {
+  margin-bottom: 0;
+}
+
+.student-list-icon {
+  color: var(--success-color);
+  margin-top: 0.3rem;
+  flex-shrink: 0;
+  width: 16px;
+}
+
+/* Detail Actions */
+.student-detail-actions {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--border-lighter);
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-start;
+}
+
+.student-save-btn, .student-share-btn {
+  background: var(--bg-white);
+  color: var(--text-dark);
+  border: 2px solid var(--border-light);
+  padding: 0.9rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.student-save-btn:hover, .student-share-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* No Selection State */
+.student-no-selection {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  flex: 1;
+}
+
+.student-no-selection-icon {
+  font-size: 5rem;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  opacity: 0.7;
+}
+
+.student-no-selection h3 {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-dark);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.student-no-selection p {
+  line-height: 1.6;
+  font-size: 1.05rem;
+  max-width: 400px;
+}
+
+/* No Internships State */
+.student-no-internships {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--text-light);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.student-no-internships-icon {
+  font-size: 4rem;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+
+.student-no-internships h3 {
+  margin: 0 0 1rem 0;
+  color: var(--text-dark);
+  font-size: 1.3rem;
+}
+
+.student-no-internships p {
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+/* ========== APPLICATIONS SECTION ========== */
+.student-applications-container {
+  flex: 1;
+  padding: 2rem;
+}
+
+.student-applications-header {
+  background: var(--bg-white);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.student-applications-title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.student-applications-header h2 {
+  margin: 0 0 0.5rem 0;
+  color: var(--text-dark);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.student-applications-header p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+.student-refresh-applications-btn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.student-refresh-applications-btn:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.student-refresh-applications-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Status Overview */
+.student-status-overview {
+  margin: 2rem 0 1.5rem 0;
+  padding: 1.5rem;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.student-status-overview h4 {
+  color: #374151;
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.student-status-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.student-status-card {
+  background: white;
+  border-left: 4px solid;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  border: 1px solid #f3f4f6;
+}
+
+.student-status-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.student-status-icon {
+  font-size: 1.5rem;
+  opacity: 0.9;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.student-status-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.student-status-count {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.student-status-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+/* Application Cards */
+.student-applications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.student-application-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  border-left: 4px solid #6b7280;
+}
+
+.student-application-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.student-application-card.student-unread {
+  border-left-color: #3b82f6;
+  background: #f7fafc;
+}
+
+.student-application-card[data-status="received"] {
+  border-left-color: #6b7280;
+}
+
+.student-application-card[data-status="under_review"] {
+  border-left-color: #3b82f6;
+}
+
+.student-application-card[data-status="shortlisted"] {
+  border-left-color: #f59e0b;
+}
+
+.student-application-card[data-status="rejected"] {
+  border-left-color: #ef4444;
+}
+
+.student-application-card[data-status="accepted"] {
+  border-left-color: #10b981;
+}
+
+.student-application-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  gap: 1.5rem;
+}
+
+.student-application-info h3 {
+  margin: 0 0 0.5rem 0;
+  color: var(--text-dark);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.student-company-name-app {
+  margin: 0 0 1rem 0;
+  color: var(--primary-color);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.student-application-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.student-application-meta span {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.student-application-meta svg {
+  width: 14px;
+  color: var(--primary-color);
+}
+
+.student-application-title-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.student-new-badge {
+  background: #4299e1;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+/* Application Status Section */
+.student-application-status-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.student-current-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.student-status-label-large {
+  font-size: 1rem;
+}
+
+.student-status-description {
+  font-size: 0.85rem;
+  color: #6b7280;
+  text-align: right;
+  max-width: 200px;
+}
+
+.student-status-timestamp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* Application Actions */
+.student-application-actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.student-view-resume-btn,
+.student-view-internship-btn {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.student-view-resume-btn {
+  background: var(--secondary-color);
+  color: white;
+}
+
+.student-view-resume-btn:hover {
+  background: var(--secondary-light);
+  transform: translateY(-1px);
+}
+
+.student-view-internship-btn {
+  background: var(--success-color);
+  color: white;
+}
+
+.student-view-internship-btn:hover {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+.student-delete-application-btn {
+  padding: 0.7rem 1.2rem;
+  border: 1px solid #e53e3e;
+  border-radius: 6px;
+  background: white;
+  color: #e53e3e;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.student-delete-application-btn:hover:not(:disabled) {
+  background: #e53e3e;
+  color: white;
+  transform: translateY(-1px);
+}
+
+.student-delete-application-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Application Message */
+.student-application-message {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bg-light);
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.student-application-message h4 {
+  margin: 0 0 1rem 0;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.student-message-content {
+  color: var(--text-dark);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* Application Footer */
+.student-application-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-lighter);
+}
+
+.student-application-status-info {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.student-application-view-status {
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.student-application-view-status.student-viewed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.student-application-view-status.student-new {
+  background: #cce7ff;
+  color: #004085;
+}
+
+.student-resume-info {
+  color: #718096;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* No Applications State */
+.student-no-applications {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-light);
+  background: var(--bg-white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.student-no-applications-icon {
+  font-size: 4rem;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+
+.student-no-applications h3 {
+  margin: 0 0 1rem 0;
+  color: var(--text-dark);
+  font-size: 1.5rem;
+}
+
+.student-no-applications p {
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+.student-no-applications-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.student-browse-internships-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.student-browse-internships-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.student-debug-info {
+  margin-top: 20px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border-left: 4px solid #6b7280;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.student-debug-info p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+  text-align: left;
+}
+
+/* ========== FOOTER ========== */
+.student-dashboard-footer {
+  background: var(--secondary-color);
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+/* Loading Spinner */
+.student-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 1.5rem;
+  background: var(--bg-light);
+}
+
+.student-loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .student-dashboard-content {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .student-sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    min-height: 400px;
+  }
+  
+  .student-intern-detail {
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-header {
+    padding: 1rem;
+  }
+  
+  .student-hero {
+    padding: 2rem 1rem;
+  }
+  
+  .student-dashboard-tabs {
+    padding: 0 1rem;
+  }
+  
+  .student-tab-button {
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .student-search-filter {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  
+  .student-search-box,
+  .student-filter-select {
+    flex: 1;
+    min-width: auto;
+    width: 100%;
+  }
+  
+  .student-clear-filters-btn {
+    margin-left: 0;
+    width: 100%;
+  }
+  
+  .student-dashboard-content {
+    padding: 1rem;
+    gap: 1rem;
+  }
+  
+  .student-applications-container {
+    padding: 1rem;
+  }
+  
+  .student-applications-header {
+    padding: 1.5rem;
+  }
+  
+  .student-application-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .student-application-status-section {
+    align-items: flex-start;
+    width: 100%;
+  }
+  
+  .student-status-description {
+    text-align: left;
+    max-width: none;
+  }
+  
+  .student-application-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .student-status-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .student-dashboard-tabs {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .student-tab-button {
+    justify-content: center;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+  }
+  
+  .student-tab-button.student-active {
+    border-left-color: var(--primary-color);
+    border-bottom-color: transparent;
+  }
+  
+  .student-status-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .student-application-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .student-application-status-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .student-dashboard-footer {
+    padding: 1rem;
+    font-size: 0.8rem;
+  }
+}
+/* Recommended Internships Styles */
+.recommended-section {
+  margin-bottom: 25px;
+  border: 2px solid #ff6b6b;
+  border-radius: 12px;
+  padding: 15px;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffecec 100%);
+}
+
+.other-section {
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 15px;
+  background: #f8f9fa;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #2d3748;
+}
+
+.section-icon {
+  color: #ff6b6b;
+  font-size: 18px;
+}
+
+.fire-icon {
+  color: #ff6b6b;
+}
+
+.section-badge {
+  background: #ff6b6b;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.student-recommended {
+  border-left: 4px solid #ff6b6b !important;
+  background: white !important;
+  position: relative;
+}
+
+.recommended-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+.match-badge-large {
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.match-reasons {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.match-reason {
+  background: #e7f3ff;
+  color: #0066cc;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.match-score-small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #6c757d;
+  margin-top: 5px;
+}
+
+.applied-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #d1edff;
+  color: #0066cc;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* Match Analysis Section */
+.match-analysis {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  border-left: 4px solid #007bff;
+}
+
+.match-analysis h4 {
+  margin: 0 0 10px 0;
+  color: #2d3748;
+  font-size: 14px;
+}
+
+.match-reasons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.match-reason-item {
+  background: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 3px solid #007bff;
+  font-size: 13px;
+}
+
+.matched-skills {
+  margin-top: 10px;
+}
+
+.matched-skills strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #495057;
+  font-size: 13px;
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tag.matched {
+  background: #007bff;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-apply-btn-top.applied {
+  background: #28a745 !important;
+  cursor: not-allowed;
+}
+
+
+/* Student Profile Summary */
+.student-profile-summary {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-top: 10px;
+  border-left: 4px solid #007bff;
+}
+
+.student-field-badge {
+  background: #007bff;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recommended-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff5f5;
+  color: #dc3545;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 10px;
+}
+
+/* Profile Picture Styles - FIXED */
+.student-profile-picture {
+  position: relative;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+/* Make profile picture ROUND */
+.student-profile-picture img,
+.student-profile-picture-placeholder {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%; /* Changed from 20px to 50% for perfect circle */
+  object-fit: cover;
+  border: 4px solid white;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* When editing, reduce profile picture size */
+.student-profile-header.editing .student-profile-picture img,
+.student-profile-header.editing .student-profile-picture-placeholder {
+  width: 100px; /* Reduced from 140px */
+  height: 100px; /* Reduced from 140px */
+  border-radius: 50%; /* Keep it round */
+}
+
+.student-profile-picture:hover img,
+.student-profile-picture:hover .student-profile-picture-placeholder {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+}
+
+.student-profile-picture-upload {
+  margin-top: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.student-profile-picture-upload:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.student-profile-picture-upload input {
+  display: none;
+}
+
+/* Modern Profile Header - UPDATED for dynamic sizing */
+.student-profile-header {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* When editing, adjust the header layout */
+.student-profile-header.editing {
+  gap: 30px; /* Reduce gap when editing */
+  padding: 25px; /* Slightly reduce padding */
+}
+
+.student-profile-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, #667eea20, #764ba220);
+  border-radius: 0 0 0 100px;
+}
+
+.student-profile-picture-section {
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+/* When editing, adjust picture section */
+.student-profile-header.editing .student-profile-picture-section {
+  flex-shrink: 0;
+}
+
+.student-profile-basic-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* When editing, adjust basic info layout */
+.student-profile-header.editing .student-profile-basic-info {
+  gap: 15px; /* Add gap between inputs */
+}
+
+.student-profile-basic-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e293b;
+  background: linear-gradient(135deg, #1e293b, #374151);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.3s ease;
+}
+
+/* When editing, hide the display name */
+.student-profile-header.editing .student-profile-basic-info h3 {
+  display: none;
+}
+
+.student-profile-email {
+  margin: 0 0 20px 0;
+  color: #64748b;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* When editing, hide the display email */
+.student-profile-header.editing .student-profile-email {
+  display: none;
+}
+
+.student-profile-bio {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+  font-size: 1rem;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+}
+
+/* Small Profile Picture in Header - FIXED to be round */
+.student-profile-picture-small {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%; /* Changed from 12px to 50% for perfect circle */
+  object-fit: cover;
+  border: 2px solid white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.student-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%; /* Changed from 14px to 50% for perfect circle */
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.student-icon-circle:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.student-user-icon {
+  font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .recommended-section,
+  .other-section {
+    padding: 10px;
+  }
+  
+  .header-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .match-badge-large {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  
+  .recommended-badge {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-bottom: 8px;
+    align-self: flex-start;
+  }
+
+  /* Mobile adjustments for profile picture */
+  .student-profile-picture img,
+  .student-profile-picture-placeholder {
+    width: 120px;
+    height: 120px;
+  }
+
+  .student-profile-header.editing .student-profile-picture img,
+  .student-profile-header.editing .student-profile-picture-placeholder {
+    width: 80px;
+    height: 80px;
+  }
+
+  .student-profile-header {
+    gap: 25px;
+    padding: 20px;
+  }
+
+  .student-profile-header.editing {
+    gap: 20px;
+    padding: 15px;
+  }
+}
+
+/* Keep all your existing modern modal styles below - they remain the same */
+/* Modern Modal Overlay */
+.student-profile-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Modern Modal Container */
+.student-profile-modal {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  width: 95%;
+  max-width: 1000px;
+  max-height: 95vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgb(255, 255, 255);
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ... rest of your existing modern modal styles remain exactly the same ... */
+
+/* Modern Modal Overlay */
+.student-profile-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Modern Modal Container */
+.student-profile-modal {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  width: 95%;
+  max-width: 1000px;
+  max-height: 95vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modern Header */
+.student-profile-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 40px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.student-profile-modal-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+.student-profile-modal-header h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.student-profile-modal-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Modern Buttons */
+.student-profile-edit-btn,
+.student-profile-save-btn,
+.student-profile-cancel-btn,
+.student-profile-close-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.student-profile-edit-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.student-profile-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.student-profile-save-btn {
+  background: #10b981;
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.student-profile-save-btn:hover {
+  background: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+}
+
+.student-profile-cancel-btn {
+  background: rgba(107, 114, 128, 0.9);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.student-profile-cancel-btn:hover {
+  background: rgba(75, 85, 99, 0.9);
+  transform: translateY(-1px);
+}
+
+.student-profile-close-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.student-profile-close-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg);
+}
+
+/* Modern Content Area */
+.student-profile-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  position: relative;
+}
+
+.student-profile-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.3), transparent);
+}
+
+/* Modern Profile Header */
+.student-profile-header {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.student-profile-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, #667eea20, #764ba220);
+  border-radius: 0 0 0 100px;
+}
+
+.student-profile-picture-section {
+  flex-shrink: 0;
+}
+
+.student-profile-picture {
+  text-align: center;
+  position: relative;
+}
+
+.student-profile-picture img,
+.student-profile-picture-placeholder {
+  width: 140px;
+  height: 140px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 4px solid white;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.student-profile-picture:hover img,
+.student-profile-picture:hover .student-profile-picture-placeholder {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+}
+
+.student-profile-picture-upload {
+  margin-top: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.student-profile-picture-upload:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.student-profile-picture-upload input {
+  display: none;
+}
+
+.student-profile-basic-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.student-profile-basic-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e293b;
+  background: linear-gradient(135deg, #1e293b, #374151);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.student-profile-email {
+  margin: 0 0 20px 0;
+  color: #64748b;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.student-profile-bio {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+  font-size: 1rem;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+}
+
+/* Modern Sections */
+.student-profile-section {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.student-profile-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.student-profile-section h4 {
+  margin: 0 0 25px 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.student-profile-section h4 svg {
+  color: #667eea;
+  background: #f1f5f9;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+/* Modern Grid Layout */
+.student-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.student-profile-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-profile-field label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-profile-field p {
+  margin: 0;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  color: #475569;
+  font-size: 1rem;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.student-profile-field p:hover {
+  border-color: #667eea;
+  background: white;
+}
+
+/* Modern Input Styles */
+.student-profile-input,
+.student-profile-select,
+.student-profile-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: white;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.student-profile-input:focus,
+.student-profile-select:focus,
+.student-profile-textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 
+    0 0 0 3px rgba(102, 126, 234, 0.1),
+    0 4px 12px rgba(102, 126, 234, 0.1);
+  transform: translateY(-1px);
+}
+
+.student-profile-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 18px;
+  padding-right: 50px;
+}
+
+.student-profile-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+/* Modern Skills Section */
+.student-skills-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.student-add-skill {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.student-skill-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.student-skill-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.student-add-skill-btn {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.student-add-skill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.student-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.student-skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  color: #3730a3;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+  transition: all 0.2s ease;
+}
+
+.student-skill-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.student-skill-tag button {
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  transition: all 0.2s ease;
+}
+
+.student-skill-tag button:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #ef4444;
+}
+
+.student-field-suggestions {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid #f1f5f9;
+}
+
+.student-field-suggestions p {
+  margin: 0 0 15px 0;
+  font-size: 1rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.student-suggested-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.student-suggested-skill {
+  padding: 6px 14px;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.student-suggested-skill:hover:not(:disabled) {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: #667eea;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.student-suggested-skill:disabled {
+  background: #c7d2fe;
+  color: #3730a3;
+  border-color: #a5b4fc;
+  cursor: not-allowed;
+}
+
+/* Modern Links */
+.student-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  color: #667eea;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 1px solid #e2e8f0;
+}
+
+.student-profile-link:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Modern CV Section */
+.student-cv-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 16px;
+  border: 2px dashed #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.student-cv-section:hover {
+  border-color: #667eea;
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.student-cv-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.student-cv-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.student-cv-download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+.student-cv-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.student-cv-upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.student-cv-upload-btn input {
+  display: none;
+}
+
+.student-no-cv {
+  text-align: center;
+  padding: 40px;
+  color: #64748b;
+  background: #f8fafc;
+  border-radius: 16px;
+  border: 2px dashed #e2e8f0;
+}
+
+.student-no-cv p {
+  margin: 0 0 20px 0;
+  font-size: 1.1rem;
+}
+
+/* Modern Statistics */
+.student-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.student-stat-card {
+  text-align: center;
+  padding: 25px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 16px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px -5px rgba(102, 126, 234, 0.3);
+}
+
+.student-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px -10px rgba(102, 126, 234, 0.4);
+}
+
+.student-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.student-stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.student-stat-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.9;
+  position: relative;
+}
+
+/* No Data State */
+.student-no-data {
+  color: #94a3b8;
+  font-style: italic;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 2px dashed #e2e8f0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .student-profile-modal {
+    width: 98%;
+    max-height: 98vh;
+    border-radius: 20px;
+  }
+  
+  .student-profile-modal-header {
+    padding: 25px 30px 15px;
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+  
+  .student-profile-modal-actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+  
+  .student-profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+    padding: 25px;
+  }
+  
+  .student-profile-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .student-cv-section {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .student-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .student-add-skill {
+    flex-direction: column;
+  }
+  
+  .student-profile-content {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-profile-content {
+    padding: 20px;
+  }
+  
+  .student-profile-section {
+    padding: 25px 20px;
+  }
+  
+  .student-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .student-profile-modal-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .student-profile-modal-header {
+    padding: 20px 25px 15px;
+  }
+  
+  .student-profile-basic-info h3 {
+    font-size: 1.75rem;
+  }
+}
+
+/* Scrollbar Styling */
+.student-profile-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.student-profile-content::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.student-profile-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 4px;
+}
+
+.student-profile-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a6fd8, #6b46c1);
+}
+
+/* Small Profile Picture in Header */
+.student-profile-picture-small {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.student-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.student-icon-circle:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.student-user-icon {
+  font-size: 1.1rem;
+}
